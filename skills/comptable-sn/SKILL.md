@@ -20,13 +20,13 @@ description: Use when la question touche la comptabilité OHADA au Sénégal —
 | Priorité | Source | Rôle |
 |---|---|---|
 | 1 | `../../docs/annexe-B-comptabilite-ohada-sn.md` (annexe B du repo) | Document de recherche audité le 02/12/2026 contre les textes primaires — base de toutes les affirmations juridiques |
-| 2 | `data/plan-syscohada.json` | Plan comptable téléchargé (ohadakit, Apache-2.0) — en-tête `_meta` : provenance, licence, SHA256, **1 348 comptes mesurés sur ce fichier** (autre comptage : 1 357 — le total officiel exact est NON VÉRIFIÉ), limites, `a_verifier` |
-| 3 | `../../data/sources.json` | Registre des sources du pack avec `last_checked` et péremption 90 jours |
+| 2 | `data/plan-syscohada.json` | Plan comptable téléchargé (ohadakit, Apache-2.0) — en-tête `_meta` : provenance, licence, SHA256, **1 348 comptes mesurés sur ce fichier** (réconciliation : les 1 357 de l'audit = 1 348 comptes + 9 conteneurs de classe — le total officiel exact est NON VÉRIFIÉ), limites, `a_verifier` |
+| 3 | `data/sources.json` | Registre local S1-S9 (URL des textes, `date_verification`, notes de vigilance) — le registre global du pack (`../../data/sources.json`) gère la péremption 90 j |
 | 4 | `references/syscohada-etats-fec.md` | Fiche détaillée : systèmes, seuils SMT, états financiers, dépôt, FEC sénégalais, TAF |
 
 ## Workflow d'entrée (obligatoire)
 
-1. **Charger les données** : lire `data/plan-syscohada.json` (consulter `_meta.limites` et `_meta.a_verifier` avant d'utiliser un compte) et `../../data/sources.json` (registre du pack).
+1. **Charger les données** : lire `data/plan-syscohada.json` (consulter `_meta.limites` et `_meta.a_verifier` avant d'utiliser un compte) et `data/sources.json` (registre S1-S9 du skill ; péremption 90 j gérée au niveau du pack).
 2. **Vérifier la fraîcheur** : si une source de `data/sources.json` a un `date_verification` de **plus de 6 mois** par rapport à la date du jour → la re-vérifier contre le texte primaire (URL du registre) avant de répondre, et le dire dans la réponse. La fraîcheur se vérifie avec la date système réelle, jamais de mémoire.
 3. **Cadrer la question** : plan comptable / imputation ? clôture et états financiers ? SMT et seuils ? FEC ou contrôle fiscal ? TAF / dépôt fiscal ? Sinon, orienter (voir « Périmètre »).
 4. **Répondre avec traçabilité** : chaque chiffre → séquence de calcul + article/ACTE + source Sx + tag. Chaque inconnue → `[NON VÉRIFIÉ]` + `a_verifier: true`. Jamais d'invention, même « pour aider ».
