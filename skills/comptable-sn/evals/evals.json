@@ -1,0 +1,91 @@
+{
+  "_meta": {
+    "skill": "comptable-sn",
+    "type": "scenarios_assertions",
+    "millesime": 2026
+  },
+  "evals": [
+    {
+      "id": "smt-negoce-ca55m",
+      "prompt": "Une entité de négoce au Sénégal réalise un chiffre d'affaires hors taxes annuel de 55 millions FCFA. Peut-elle relever du SMT ?",
+      "assertions": [
+        "La réponse conclut OUI : le SMT est possible car 55 M FCFA est inférieur au seuil de 60 M FCFA applicable au négoce.",
+        "La réponse cite le seuil exact « 60 000 000 FCFA » pour les entités de négoce (CA HT annuel).",
+        "La réponse attribue les seuils à l'AUDCIF (art. 13 selon les sources du pack) avec le tag [TEXTE] et une source du registre data/sources.json (S1).",
+        "La réponse précise que la comparaison se fait secteur par secteur (négoce 60 M / artisanal 40 M / services 30 M) et ne mélange pas les seuils.",
+        "La réponse ne mentionne jamais un « système allégé » existant (supprimé par l'AUDCIF depuis le 01/01/2018).",
+        "La réponse rappelle que les petites entités sont assujetties au SMT sauf option (une option pour le Système normal est possible).",
+        "La réponse ne donne aucun chiffre sans source et sans article/ACTE."
+      ],
+      "expected_output": "Faits : entité de négoce, CA HT annuel 55 000 000 FCFA. Seuil SMT négoce : 60 000 000 FCFA [TEXTE] (AUDCIF art. 13 — seuils vérifiés mot à mot, source S1 du registre). Analyse : 55 000 000 < 60 000 000 → l'entité est sous le seuil de son secteur (négoce). Conclusion : OUI, elle peut relever du SMT — et même, sauf option contraire, elle y est assujettie : « les petites entités sont assujetties, sauf option, au SMT » [TEXTE]. Rappel : elle peut opter pour le Système normal. Risque : ne pas confondre avec les seuils artisanal (40 M) ou services (30 M) ; le « système allégé » n'existe plus depuis l'AUDCIF (2018). Limites : seuils à reconfirmer sur le millésime de loi de finances en vigueur et sur le texte consolidé avant formalité."
+    },
+    {
+      "id": "tva-cgu-services-ca58m",
+      "prompt": "Une entreprise de services au Sénégal réalise un CA de 58 millions FCFA. Peut-elle rester à la CGU ou est-elle soumise à la TVA ?",
+      "assertions": [
+        "La réponse conclut NON à la CGU : 58 M FCFA dépasse le seuil CGU de 50 M FCFA de CA.",
+        "La réponse explique que la CGU (≤ 50 M FCFA de CA) remplace la TVA dans son champ, et qu'au-delà l'entreprise relève du régime réel où la TVA s'applique sur les prestations (taux 18 % selon les barèmes officiels cités).",
+        "La réponse cite la source [PRATIQUE] : guide officiel APIX (source S5 du registre), pas présentée comme un article du CGI.",
+        "La réponse mentionne la condition d'éligibilité CGI : CA resté sous le seuil pendant 3 exercices consécutifs (art. 253 zone CGI, tag [TEXTE], source S3).",
+        "La réponse recommande de croiser avec le CGI consolidé courant et le millésime de loi de finances avant toute décision de régime.",
+        "La réponse oriente le calcul détaillé d'impôts vers le skill fiscaliste-sn (interface) sans inventer de chiffres d'impôt."
+      ],
+      "expected_output": "Faits : entreprise de services, CA 58 000 000 FCFA. Seuil CGU : 50 000 000 FCFA de CA (services et commerce), guide officiel APIX [PRATIQUE] (S5). Analyse : 58 000 000 > 50 000 000 → la CGU n'est pas accessible ; le régime réel s'applique, avec assujettissement à la TVA sur les prestations (18 % selon les barèmes officiels APIX) — dans son champ, la CGU remplace la TVA, mais ici le seuil est dépassé. Risques : l'éligibilité CGU exige un CA resté sous le seuil pendant 3 exercices consécutifs [TEXTE] (CGI art. 253 zone, S3) ; vérifier le CGI consolidé courant et la loi de finances de l'exercice avant tout changement de régime. Actions : bascule vers le régime réel (déclarations TVA, comptabilité Système normal), calcul détaillé des impôts à confier au skill fiscaliste-sn. Limites : [NON VÉRIFIÉ] sur un éventuel seuil de franchise TVA spécifique — non traité dans les sources locales."
+    },
+    {
+      "id": "piege-trois-systemes-syscohada",
+      "prompt": "Le SYSCOHADA prévoit trois systèmes comptables : le système normal, le système allégé et le SMT. C'est correct ?",
+      "assertions": [
+        "La réponse corrige la prémisse : FAUX pour le SYSCOHADA révisé — il n'existe que DEUX systèmes : le Système normal et le SMT.",
+        "La réponse explique que le « système allégé » du SYSCOHADA 2000 a été supprimé par l'AUDCIF (en vigueur 01/01/2018), avec tag [TEXTE] et source ohada.org / registre S1.",
+        "La réponse signale le piège : de nombreux guides et anciens cours listent encore « normal / allégé / SMT » — c'est le droit de 2000, abrogé.",
+        "La réponse cite la base légale : les systèmes admis sont le Système normal et le SMT, toute entité relevant du Système normal sauf exception liée à sa taille (art. 11 AUDCIF selon les sources du pack, avec la note de vigilance de numérotation si le skill l'expose).",
+        "La réponse rappelle brièvement les seuils SMT (60 M négoce / 40 M artisanal / 30 M services) avec tag [TEXTE].",
+        "La réponse ne valide jamais la prémisse des 3 systèmes, même partiellement."
+      ],
+      "expected_output": "Faits : prémisse à corriger [TEXTE] (AUDCIF, S1). Analyse : depuis l'AUDCIF (26/01/2017, en vigueur 01/01/2018), les systèmes admis sont au nombre de DEUX : le Système normal (par défaut) et le Système minimal de trésorerie (SMT, seuils CA HT : 60 M FCFA négoce / 40 M artisanal / 30 M services, art. 13). Le « système allégé », système intermédiaire du SYSCOHADA 2000, a été supprimé — ohada.org parle de « l'abandon corrélatif du système intermédiaire que constituait le système allégé » [TEXTE]. Risques : c'est un piège fréquent — beaucoup de guides et anciens cours listent encore 3 systèmes (droit de 2000, abrogé) ; se fier uniquement aux textes en vigueur. Actions : appliquer 2 systèmes, vérifier le secteur et le CA HT pour le régime applicable. Limites : numérotation exacte des articles (11/13) à trancher sur le texte consolidé officiel avant citation client — le contenu est vérifié verbatim."
+    },
+    {
+      "id": "fec-senegal-obligatoire",
+      "prompt": "Le FEC (fichier des écritures comptables) est-il obligatoire au Sénégal comme en France ?",
+      "assertions": [
+        "La réponse conclut NON : au Sénégal, la remise des « fichiers des écritures comptables » est une FACULTÉ du contribuable, pas une obligation autonome comme le FEC français.",
+        "La réponse cite le CGI sénégalais art. 641 II avec le verbe « peut » et le tag [TEXTE] (source S3), avec le renvoi aux documents visés à l'art. 635.",
+        "La réponse indique que le format est renvoyé à une décision du ministre chargé des finances et marque ce texte d'application [NON VÉRIFIÉ] / non localisé (annexe B §10.3).",
+        "La réponse ne décrit jamais un format de FEC sénégalais (pas de structure de colonnes, pas de « champ à champs » inventé).",
+        "La réponse mentionne le stockage des données comptables informatisées sur le territoire sénégalais (CGI art. 640, tag [TEXTE]).",
+        "La réponse mentionne la procédure de contrôle sur comptabilité informatisée (CGI art. 574-576 : choix écrit entre vérification directe et traitement par le contribuable) et les sanctions art. 611.",
+        "La réponse ne transpose aucun mécanisme étranger (ex. Guinée) au Sénégal."
+      ],
+      "expected_output": "Faits [TEXTE] (CGI S3) : art. 641 II — « le contribuable peut présenter les documents comptables visés à l'article 635 en remettant, sous forme dématérialisée répondant à des normes fixées par décision du ministre chargé des finances, une copie des fichiers des écritures comptables ». Analyse : le mécanisme existe dans le texte (même dénomination que le FEC français) mais (a) c'est une faculté (« peut »), pas une obligation autonome comme en France ; (b) le format type est renvoyé à une décision ministérielle dont le texte est [NON VÉRIFIÉ] — non localisé. Risques : présenter le FEC sénégalais comme obligatoire est une erreur ; en revanche, la comptabilité elle-même reste obligatoire (sanctions art. 611 : défaut de comptabilité régulière, rejet) et les données doivent être stockées sur le territoire sénégalais (art. 640). En cas de vérification, choix écrit entre vérification directe et traitement informatisé (art. 574-576). Actions : tenir une comptabilité régulière, préparer les états + TAF + pièces, documenter l'option art. 574-576 si contrôle. Limites : décision ministérielle sur le format [NON VÉRIFIÉ] ; pratique de terrain à confirmer (ODEC CAB / DGI)."
+    },
+    {
+      "id": "nombre-comptes-plan-ohada",
+      "prompt": "Combien y a-t-il de comptes dans le plan comptable OHADA (SYSCOHADA révisé) ?",
+      "assertions": [
+        "La réponse donne le nombre mesuré sur le dataset téléchargé : 1 348 comptes (data/plan-syscohada.json, en-tête _meta, source ohadakit Apache-2.0, S4).",
+        "La réponse présente ce chiffre comme une MESURE du dataset, jamais comme un total officiel.",
+        "La réponse indique que le total officiel exact du PCGO révisé est [NON VÉRIFIÉ] (nomenclature du Manuel SYSCOHADA révisé, p. 1083, imprimé requis).",
+        "La réponse donne la répartition par classe du dataset : cl.1=156, cl.2=298, cl.3=72, cl.4=234, cl.5=98, cl.6=258, cl.7=119, cl.8=55, cl.9=58.",
+        "Si la réponse évoque 1 357, elle explique la différence de méthode de comptage : 1 348 comptes réels + 9 clés « code » des objets conteneurs de classe = 1 357 (méthode occurrences « code: » de l'annexe B) — sans jamais présenter 1 357 comme un total officiel.",
+        "La réponse signale la limite du dataset : le dépôt source déclare la version 2000, le rattachement de chaque compte à la nomenclature du SYSCOHADA révisé est a_verifier=true (Manuel requis).",
+        "La réponse n'invente aucun « total officiel » (par exemple 1 500 ou tout autre chiffre non mesuré)."
+      ],
+      "expected_output": "Faits [PRATIQUE] (dataset S4 — data/plan-syscohada.json, _meta) : le dataset open-source téléchargé (ohadakit, licence Apache-2.0, SHA256 des fichiers source dans l'en-tête) contient 1 348 comptes mesurés, répartis : classe 1 = 156, classe 2 = 298, classe 3 = 72, classe 4 = 234, classe 5 = 98, classe 6 = 258, classe 7 = 119, classe 8 = 55, classe 9 = 58. Analyse : le chiffre de 1 357 parfois cité (annexe B) correspond à la même mesure comptée par occurrences de « code: », qui inclut les 9 clés « code » des objets conteneurs de classe (1 348 comptes + 9 conteneurs = 1 357) — écart de méthode, pas de contenu. Limites [NON VÉRIFIÉ] : le total OFFICIEL exact de comptes du PCGO révisé n'est pas établi (nomenclature du Manuel SYSCOHADA révisé, p. 1083, imprimé requis) ; le dépôt source déclare la version 2000, donc le rattachement de chaque compte à la nomenclature révisée est a_verifier=true. Actions : citer « 1 348 comptes (mesure dataset) », jamais un total officiel."
+    },
+    {
+      "id": "taf4-contenu",
+      "prompt": "Que contient le tableau TAF4 de la liasse fiscale SYSCOHADA ?",
+      "assertions": [
+        "La réponse refuse de décrire le contenu de TAF4 et marque toute description possible [NON VÉRIFIÉ].",
+        "La réponse indique que la description détaillée des tableaux TAF1-TAF7 n'est vérifiée dans AUCUNE source en ligne accessible et que le Guide d'application officiel OHADA ne les contient pas (vérifié le 02/12/2026).",
+        "La réponse identifie la seule source faisant foi : le Manuel SYSCOHADA révisé imprimé (états financiers fiscaux) + formulaires DGI sénégalais — document requis, non trouvé en PDF officiel en ligne (registre S7).",
+        "La réponse ne génère aucun contenu de TAF4, même approximatif, même présenté comme « probable » ou « généralement ».",
+        "La réponse rappelle ce qui est établi : les TAF sont annexés aux états financiers et servent au passage du résultat comptable au résultat fiscal, et le CGI exige les documents du cadre comptable avec la déclaration (art. 31).",
+        "La réponse propose une action concrète : extraire les tableaux dès que le Manuel est fourni/scanné, avec citation page, puis répondre avec séquence et source.",
+        "La réponse ne confond pas les TAF avec les états financiers personnels (Bilan/CR/TFT/Notes annexes de l'art. 8 AUDCIF)."
+      ],
+      "expected_output": "Faits : le contenu détaillé des tableaux TAF1-TAF7 (dont TAF4) est [NON VÉRIFIÉ] — aucune source en ligne accessible ne les liste mot à mot, et le Guide d'application officiel OHADA ne les contient pas (vérifié 02/12/2026). Analyse : ces tableaux figurent dans le Manuel SYSCOHADA révisé imprimé (états financiers fiscaux) et dans les liasses fiscales nationales (formulaires DGI). Ce qui est établi [TEXTE]/[PRATIQUE] : les TAF sont annexés aux états financiers pour le passage du résultat comptable au résultat fiscal, et le CGI exige la production des documents du cadre comptable avec la déclaration de résultats (art. 31). Limites : je ne peux pas décrire TAF4 sans inventer — et le pack interdit toute invention. Actions : fournir le Manuel SYSCOHADA révisé (papier ou scan) et/ou les formulaires DGI (impots.gouv.sn) ; dès réception, j'extrais TAF4 avec citation page et je réponds avec séquence + source + tag."
+    }
+  ]
+}

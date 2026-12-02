@@ -1,0 +1,119 @@
+{
+  "_meta": {
+    "skill": "comptable-sn",
+    "pack": "paperasse-sn",
+    "description": "Registre de sources du skill comptable-sn. Règle du pack : chaque chiffre ou texte produit par le skill doit pointer vers une entrée de ce registre ou de l'annexe B. Tag TEXTE = texte officiel vérifié dans le texte intégral ; SOURCE_OFFICIELLE = institution officielle, page vérifiée ; SOURCE_SECONDAIRE = guide sérieux, vérifié ; DATASET = données open-source téléchargées ; DOCUMENT_REQUIS = source nécessaire, non obtenue.",
+    "date_creation": "2026-12-02",
+    "regle_fraicheur": "Si date_verification a plus de 6 mois : re-vérifier la source contre le texte primaire avant toute réponse."
+  },
+  "sources": [
+    {
+      "id": "S1",
+      "type": "TEXTE",
+      "titre": "AUDCIF — Acte uniforme relatif au droit comptable et à l'information financière (adopté 26/01/2017, J.O. OHADA 15/02/2017, en vigueur 01/01/2018 comptes personnels, 01/01/2019 consolidés/IFRS)",
+      "url_page_officielle": "https://www.ohada.org/acte-uniforme-relatif-au-droit-comptable-et-a-linformation-financiere-audcif/",
+      "url_texte_integral": "https://www.msg-innov.online/gallery/ACTE%20UNIFORME%20SYSCOHADA%20REVISE.pdf",
+      "texte_integral_officiel": "biblio.ohada.org, notice id=4847",
+      "date_verification": "2026-12-02",
+      "utilise_pour": "Systèmes (normal + SMT), seuils SMT, jeu complet d'états financiers art. 8, IFRS en sus (cotées / appel public à l'épargne), plan de comptes classes",
+      "notes": [
+        "Art. 8 (jeu complet = Bilan + Compte de résultat + Tableau des flux de trésorerie + Notes annexes) : doublement vérifié le 02/12/2026 — texte intégral (miroir msg-innov) + Guide d'application officiel OHADA (« L'article 8 de l'Acte uniforme prescrit quatre états financiers »).",
+        "Vigilance numérotation : la consigne du pack et l'annexe B auditée attribuent les systèmes à l'art. 11 et les seuils SMT à l'art. 13 ; le miroir msg-innov (extraction PDF imparfaite, sauts de page) confirme ces dispositions mot à mot dans la zone art. 8-13 mais la numérotation exacte (art. 9-10 possibles) reste à trancher sur le texte officiel consolidé avant de citer un numéro d'article à un client. Le CONTENU (2 systèmes, seuils 60/40/30, petites entités sauf option) est vérifié verbatim."
+      ]
+    },
+    {
+      "id": "S2",
+      "type": "SOURCE_SECONDAIRE",
+      "titre": "Guide d'application du SYSCOHADA révisé (OHADA / UNIDA)",
+      "url": "https://www.ohada.com/uploads/actualite/3504/Guide-d-application-du-SYSCOHADA.pdf",
+      "date_verification": "2026-12-02",
+      "utilise_pour": "Citations verbatim : « L'article 8 de l'Acte uniforme prescrit quatre états financiers » (Bilan postes AD-DZ, Compte de résultat RA-TO et XA-XI, TFT FA-FQ et ZA-ZH, Notes annexes non lettrées) ; « Les Notes annexes ne sont pas à considérer comme un appendice, mais comme un état financier à part entière » ; « à l'exception du Système minimal de trésorerie (S.M.T.), qui n'enregistre que les recettes et les dépenses » ; classes 1-9 impairs/pairs HAO ; structure des états TITRE X",
+      "notes": [
+        "Ne contient PAS les tableaux TAF1-TAF7 (vérifié par recherche dans le texte intégral du guide le 02/12/2026) — voir S7."
+      ]
+    },
+    {
+      "id": "S3",
+      "type": "TEXTE",
+      "titre": "CGI Sénégal — Code Général des Impôts (loi 2013-08 du 27/12/2012)",
+      "url": "https://a-tla.org/sites/default/files/2025-11/Code-Ge%CC%81ne%CC%81ral-des-Impo%CC%82ts%20-%20Senegal.pdf",
+      "version_consolidée_courante": "impots.gouv.sn — site inaccessible depuis l'environnement (à confirmer sur le CGI consolidé courant)",
+      "date_verification": "2026-12-02",
+      "utilise_pour": "Art. 31 (dépôt de 5 exemplaires des états avec la déclaration de résultats) ; art. 641 II (fichiers des écritures comptables — facultatif, renvoi art. 635, normes fixées par décision du ministre chargé des finances) ; art. 640 (stockage des données informatiques sur le territoire sénégalais) ; art. 635 (documents comptables visés) ; art. 574-576 (contrôle sur comptabilité informatisée) ; art. 569-585 (vérification de comptabilité) ; art. 611 (sanctions : défaut/absence de comptabilité, rejet) ; art. 253 zone (CGU — CA sous seuil 3 exercices consécutifs) ; art. 633 (déclaration d'existence 20 jours)",
+      "notes": [
+        "Citation art. 641 II restaurée conformément au texte primaire lors de l'audit annexe B du 02/12/2026."
+      ]
+    },
+    {
+      "id": "S4",
+      "type": "DATASET",
+      "titre": "ohadakit — plan comptable OHADA (comptes classes 1-9)",
+      "url": "https://github.com/Dahkenangnon/ohadakit",
+      "licence": "Apache-2.0",
+      "auteur": "Justin Dah-kenangnon",
+      "date_telechargement": "2026-12-02",
+      "date_verification": "2026-12-02",
+      "utilise_pour": "data/plan-syscohada.json (1 348 comptes mesurés, classes 1-9, SHA256 des fichiers source dans l'en-tête _meta)",
+      "notes": [
+        "Le dépôt déclare version 2000 (SYSCOHADA initial) dans src/data/ohada/index.ts : rattachement de chaque compte à la nomenclature du SYSCOHADA révisé = a_verifier=true, à confronter au Manuel (S7) avant toute production.",
+        "Le total officiel exact de comptes du PCGO révisé est NON VÉRIFIÉ : 1 348 est la mesure du dataset (1 357 avec la méthode occurrences 'code:' de l'annexe B, incluant les 9 conteneurs de classe)."
+      ]
+    },
+    {
+      "id": "S5",
+      "type": "SOURCE_OFFICIELLE",
+      "titre": "Guide du créateur d'entreprise APIX Sénégal (réédition 2026, réf. O2/BCE/EN02)",
+      "url": "https://investinsenegal.sn/wp-content/uploads/2026/10/guide-apix-du-createur-dentreprise-v2026.pdf",
+      "date_verification": "2026-12-02",
+      "utilise_pour": "CGU jusqu'à 50 M FCFA de CA (services et commerce) avec option IS ; TVA 18 % sur prestations",
+      "notes": [
+        "Source officielle (agence nationale). Conflit potentiel régimes/TVA au-delà de 50 M : toujours croiser avec le CGI (S3) et le millésime de loi de finances."
+      ]
+    },
+    {
+      "id": "S6",
+      "type": "SOURCE_SECONDAIRE",
+      "titre": "SYCEBUNOL — système comptable des entités à but non lucratif (projet ONEC Sénégal)",
+      "url": "https://kof-experts.sn/wp-content/uploads/2024/04/SYSTEME-COMPTABLE-DES-ENTITES-A-BUT-NON-LUCRATIF-SYCEBUNOL-PROJET-ONEC.pdf",
+      "date_verification": "2026-12-02",
+      "utilise_pour": "Seuil ressources annuelles ≤ 30 M FCFA pour entités à but non lucratif (SYCEBUNOL art. 6)",
+      "notes": [
+        "Document de travail (projet) : pas encore un système OHADA adopté — le signaler quand la question se pose."
+      ]
+    },
+    {
+      "id": "S7",
+      "type": "DOCUMENT_REQUIS",
+      "titre": "Manuel SYSCOHADA révisé (ouvrage imprimé, éditeur officiel) — nomenclature complète du plan (p. 1083) + états financiers fiscaux TAF1-TAF7",
+      "url": null,
+      "date_verification": "2026-12-02",
+      "utilise_pour": "Seule source pouvant : (a) confirmer le rattachement des comptes du dataset S4 à la nomenclature révisée, (b) décrire les tableaux TAF1-TAF7, (c) établir le total officiel de comptes",
+      "notes": [
+        "NON TROUVÉ en PDF officiel en ligne (annexe B §8.2) — à acquérir papier/éditeur.",
+        "Aucune description de TAF1-TAF7 ne doit être produite tant que ce document n'est pas disponible."
+      ]
+    },
+    {
+      "id": "S8",
+      "type": "SOURCE_SECONDAIRE",
+      "titre": "Finaia — guide SYSCOHADA (2 systèmes, TFT remplace TAFIRE, 9 principes)",
+      "url": "https://www.finaia.co/guide-ohada/syscohada",
+      "date_verification": "2026-12-02",
+      "utilise_pour": "Confirmation secondaire : TFT remplace le TAFIRE de l'ancien référentiel ; conservation des pièces 10 ans (durée codifiée AUDCIF, article exact NON VÉRIFIÉ — vraisemblablement art. 22)",
+      "notes": [
+        "Source secondaire : à citer comme [PRATIQUE], jamais comme [TEXTE]."
+      ]
+    },
+    {
+      "id": "S9",
+      "type": "TEXTE",
+      "titre": "AUSCGIE révisé — Acte uniforme relatif au droit des sociétés commerciales et du GIE (30/01/2014, en vigueur 05/05/2014)",
+      "url": "https://www.wto.org/english/thewto_e/acc_e/com_e/WTACCCOM19_LEG2.pdf",
+      "date_verification": "2026-12-02",
+      "utilise_pour": "Calendrier de clôture : AGO dans les 6 mois de la clôture (art. 140 ; SARL art. 348), états transmis aux CAC 45 jours au moins avant l'AGO, dépôt des états approuvés au greffe (dépôt électronique prévu), réserve légale art. 346",
+      "notes": [
+        "Interface avec le skill notaire-sn pour le droit des sociétés : ce registre ne cite AUSCGIE que pour le calendrier comptable."
+      ]
+    }
+  ]
+}

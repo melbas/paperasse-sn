@@ -1,0 +1,315 @@
+{
+  "_meta": {
+    "skill": "creation-entreprise-sn",
+    "description": "Barème officiel des coûts de création d'entreprise au Sénégal. Zéro invention : chaque ligne porte source + tag + date de vérification ; toute somme affiche sa séquence de calcul (vérifiée par calcul réel le 02/12/2026).",
+    "monnaie": "FCFA",
+    "annee": 2026,
+    "derniere_verification": "2026-12-02",
+    "source_locale": "recherche/B-comptabilite-ohada-sn.md §4-§5 (audit 02/12/2026)",
+    "sources_principales": [
+      {
+        "id": "apix-guide",
+        "nom": "Guide du créateur d'entreprise APIX, édition v2026 (investinsenegal.sn)",
+        "url": "https://investinsenegal.sn/wp-content/uploads/2026/10/guide-apix-du-createur-dentreprise-v2026.pdf",
+        "nature": "SOURCE OFFICIELLE (guide pratique) — se cite [PRATIQUE]"
+      },
+      {
+        "id": "eregulations-sn",
+        "nom": "eRegulations Sénégal (APIX + CNUCED), snapshot 11/09/2026",
+        "url": "https://senegal.eregulations.org/procedure/48/28/l-fr/",
+        "nature": "SOURCE OFFICIELLE — se cite [PRATIQUE]"
+      },
+      {
+        "id": "ohada-actes",
+        "nom": "AUSCGIE révisé du 30/01/2014 (en vigueur 05/05/2014) — texte intégral",
+        "nature": "TEXTE PRIMAIRE — se cite [TEXTE]"
+      },
+      {
+        "id": "cgi-2025-dgid",
+        "nom": "Code Général des Impôts — édition annotée janvier 2025 (dgid.sn)",
+        "nature": "TEXTE PRIMAIRE — se cite [TEXTE]"
+      },
+      {
+        "id": "db2020",
+        "nom": "Banque mondiale, Doing Business 2020 — Sénégal (dernière édition officielle)",
+        "url": "https://archive.doingbusiness.org/en/data/exploreeconomies/senegal",
+        "nature": "MESURE INDÉPENDANTE — se cite [PRATIQUE]"
+      }
+    ],
+    "divergences_a_afficher": [
+      "Registre #4 : capital SUARL/SARL — 1 M (AUSCGIE art. 311) vs « aucun » (guide APIX)",
+      "Registre #3 : plancher IMF 500 k (APIX) vs aucun plancher au texte (art. 40)",
+      "Registre #7 : tarif notarial — décret 2006-1366, lien officiel 404, fourchette [PRATIQUE] uniquement",
+      "Non réconciliée : enregistrement des statuts 10 000 (barème APIX) vs 25 000 (mesure DB2020)"
+    ]
+  },
+  "couts_creation_sarl": {
+    "profile": "SARL type, capital ≤ 5 000 000 FCFA",
+    "lignes": [
+      {
+        "poste": "Émoluments du notaire (capital 501 000 – 5 000 000 FCFA)",
+        "montant": 70000,
+        "tag": "[PRATIQUE]",
+        "_meta": {
+          "source": "barème guide APIX v2026, renvoyant au décret 2006-1366 du 08/12/2006 art. 131 (tarif des notaires) ; lien officiel du décret 404 — registre de divergences #7 : fourchette affichée, jamais un calcul notarial présenté comme exact",
+          "last_checked": "2026-12-02"
+        }
+      },
+      {
+        "poste": "Droits d'enregistrement des statuts (capital ≤ 100 M FCFA)",
+        "montant": 10000,
+        "condition": "1 % du capital au-delà de 100 M FCFA",
+        "tag": "[PRATIQUE]",
+        "_meta": {
+          "source": "barème guide APIX v2026 ; base légale CGI art. 490-492 citée par eRegulations (bases légales du parcours)",
+          "note_divergence": "DB2020 mesure 25 000 FCFA pour l'enregistrement des statuts — écart avec le barème APIX non réconcilié, à afficher dans un chiffrage serré",
+          "last_checked": "2026-12-02"
+        }
+      },
+      {
+        "poste": "Immatriculation au RCCM",
+        "montant": 30000,
+        "tag": "[PRATIQUE]",
+        "_meta": {
+          "source": "barème guide APIX v2026",
+          "last_checked": "2026-12-02"
+        }
+      },
+      {
+        "poste": "Timbres RCCM",
+        "montant": 2000,
+        "tag": "[PRATIQUE]",
+        "_meta": {
+          "source": "barème guide APIX v2026",
+          "last_checked": "2026-12-02"
+        }
+      },
+      {
+        "poste": "RCCM — part variable selon capital",
+        "montant_unitaire": 90,
+        "unite": "FCFA par tranche de 1 million de capital (ex. capital 2 M → 2 tranches → 180 FCFA)",
+        "tag": "[PRATIQUE]",
+        "_meta": {
+          "source": "barème guide APIX v2026",
+          "last_checked": "2026-12-02"
+        }
+      },
+      {
+        "poste": "Journal d'annonces légales (JAL)",
+        "montant_min": 23600,
+        "variable": "selon le journal choisi",
+        "tag": "[PRATIQUE]",
+        "_meta": {
+          "source": "barème guide APIX v2026 ; base légale arrêté du 30/03/2009 (annonces légales), cité par eRegulations",
+          "last_checked": "2026-12-02"
+        }
+      },
+      {
+        "poste": "Timbre NINEA",
+        "montant": 2000,
+        "tag": "[PRATIQUE]",
+        "_meta": {
+          "source": "barème guide APIX v2026 (NINEA créé par décret n° 95-364, répertoire national)",
+          "last_checked": "2026-12-02"
+        }
+      },
+      {
+        "poste": "Débours notaire",
+        "montant": 3000,
+        "tag": "[PRATIQUE]",
+        "_meta": {
+          "source": "barème guide APIX v2026, « décret 2006 » (tarif notaires) — registre de divergences #7",
+          "last_checked": "2026-12-02"
+        }
+      },
+      {
+        "poste": "Répertoire officiel",
+        "montant": 2000,
+        "tag": "[PRATIQUE]",
+        "_meta": {
+          "source": "barème guide APIX v2026",
+          "last_checked": "2026-12-02"
+        }
+      },
+      {
+        "poste": "TVA 18 % sur prestations",
+        "montant": "variable",
+        "base": "prestations facturées (émoluments notaire, JAL, etc.) — base exacte NON VÉRIFIÉE dans les sources locales",
+        "tag": "[PRATIQUE]",
+        "_meta": {
+          "source": "guide APIX v2026 ; taux TVA 18 % (CGI)",
+          "last_checked": "2026-12-02"
+        }
+      }
+    ],
+    "totaux": [
+      {
+        "libelle": "Somme du barème hors parts variables (capital ≤ 5 M, JAL au minimum, hors 90 F/tranche de million et hors TVA)",
+        "montant": 142600,
+        "tag": "[PRATIQUE]",
+        "sequence_calcul": "70 000 (notaire) + 10 000 (enregistrement statuts) + 30 000 (RCCM) + 2 000 (timbres RCCM) + 23 600 (JAL min) + 2 000 (timbre NINEA) + 3 000 (débours) + 2 000 (répertoire) = 142 600 FCFA",
+        "_meta": {
+          "source": "somme arithmétique des lignes du barème guide APIX v2026 ci-dessus, vérifiée par calcul réel le 02/12/2026 ; figure au registre pack (sources.json, apix-guide) sous « ≈142,6 k HT SARL type »",
+          "last_checked": "2026-12-02"
+        }
+      },
+      {
+        "libelle": "SARL type TTC (avec TVA 18 % sur prestations)",
+        "montant_estime": "≈ 155 000",
+        "tag": "[NON VÉRIFIÉ]",
+        "sequence_calcul": "142 600 HT + TVA 18 % dont la base exacte (prestations listées) n'est pas documentée dans les sources locales — d'où l'estimation ≈ 155 000 et la fourchette officielle 140 000 – 160 000",
+        "_meta": {
+          "source": "estimation du pack ; base TVA exacte NON VÉRIFIÉE — à confirmer par devis du notaire ; ne jamais citer ce chiffre sans son tag",
+          "last_checked": "2026-12-02"
+        }
+      },
+      {
+        "libelle": "Fourchette officielle affichée (SARL capital ≤ 5 M, tout compris)",
+        "montant": "≈ 140 000 – 160 000",
+        "tag": "[PRATIQUE]",
+        "_meta": {
+          "source": "guide APIX v2026 (B §4.2) — « à recalculer selon capital et honoraires négociés »",
+          "last_checked": "2026-12-02"
+        }
+      }
+    ]
+  },
+  "couts_autres_formes": [
+    {
+      "forme": "Entreprise individuelle (commerçant personne physique)",
+      "montant": 10000,
+      "condition": "sans nom commercial",
+      "tag": "[PRATIQUE]",
+      "_meta": {
+        "source": "guide APIX v2026 (B §4.2)",
+        "last_checked": "2026-12-02"
+      }
+    },
+    {
+      "forme": "Entreprise individuelle (commerçant personne physique)",
+      "montant": 21000,
+      "condition": "avec nom commercial (dont 11 000 OAPI)",
+      "tag": "[PRATIQUE]",
+      "_meta": {
+        "source": "guide APIX v2026 (B §4.2)",
+        "last_checked": "2026-12-02"
+      }
+    },
+    {
+      "forme": "GIE (groupement d'intérêt économique)",
+      "montant": "≈ 56 000",
+      "tag": "[PRATIQUE]",
+      "_meta": {
+        "source": "guide APIX v2026 (B §4.2)",
+        "last_checked": "2026-12-02"
+      }
+    }
+  ],
+  "formes_sociales": [
+    {
+      "forme": "SARL",
+      "base_legale": "AUSCGIE (société à responsabilité limitée)",
+      "capital": {
+        "valeur": "1 000 000 FCFA minimum",
+        "article": "AUSCGIE art. 311 (« sauf dispositions nationales contraires »), parts de 5 000 FCFA nominal minimum",
+        "tag": "[TEXTE]",
+        "divergence": {
+          "avec": "guide APIX v2026 affiche « pas de capital minimum exigé » pour la SARL/SUARL ; DB2020 mesure un capital libéré minimum de 25 000 FCFA",
+          "regle_pack": "afficher la divergence explicitement (registre #4) ; la disposition nationale éventuelle dérogeant à l'art. 311 est [NON VÉRIFIÉ — à confirmer, à trancher avant tout conseil]",
+          "tag_divergence": "⚠ DIVERGENCE"
+        }
+      },
+      "liberation": "numéraire ≥ 1/2 à la souscription, solde dans les 2 ans de l'immatriculation RCCM (art. 311-1) ; apports en nature libérés intégralement, commissaire aux apports si apport > 5 M FCFA",
+      "cac": "obligatoire si 2 des 3 : bilan > 125 M / CA > 250 M / effectif > 50 (art. 376) [TEXTE]",
+      "_meta": { "source": "AUSCGIE texte intégral (ohada-actes) + guide APIX v2026 pour les seuils d'apports", "last_checked": "2026-12-02" }
+    },
+    {
+      "forme": "SUARL (SARL unipersonnelle)",
+      "base_legale": "AUSCGIE art. 5-6 (1 associé minimum)",
+      "capital": {
+        "valeur": "1 000 000 FCFA minimum",
+        "article": "AUSCGIE art. 311",
+        "tag": "[TEXTE]",
+        "divergence": {
+          "avec": "guide APIX v2026 affiche « aucun » capital minimum",
+          "regle_pack": "⚠ DIVERGENCE — les deux scénarios affichés, jamais tranchés silencieusement (registre #4)",
+          "tag_divergence": "⚠ DIVERGENCE"
+        }
+      },
+      "_meta": { "source": "AUSCGIE texte intégral (ohada-actes) ; divergence guide APIX v2026 + DB2020", "last_checked": "2026-12-02" }
+    },
+    {
+      "forme": "SAS / SASU (unipersonnelle, art. 853-2)",
+      "base_legale": "AUSCGIE Livre 4-2, art. 853-1 s. (consacrée par la révision de 2014)",
+      "capital": {
+        "valeur": "librement fixé par les statuts ; apports en industrie possibles",
+        "article": "AUSCGIE art. 853-5",
+        "tag": "[TEXTE]"
+      },
+      "restrictions": "pas d'appel public à l'épargne (art. 853-4) [TEXTE]",
+      "cac": "obligatoire si 2 des 3 (125 M / 250 M / 50), ou SAS contrôlante/contrôlée au sens de l'art. 174 (art. 853-13) [TEXTE]",
+      "_meta": { "source": "AUSCGIE texte intégral (ohada-actes)", "last_checked": "2026-12-02" }
+    },
+    {
+      "forme": "SA / SAU (1 actionnaire)",
+      "base_legale": "AUSCGIE art. 385-386",
+      "capital": {
+        "valeur": "10 000 000 FCFA minimum ; 100 000 000 FCFA si titres cotés ou appel public à l'épargne",
+        "article": "AUSCGIE art. 387 (10 M) et art. 824 (100 M)",
+        "tag": "[TEXTE]"
+      },
+      "liberation": "1/4 à la constitution, solde dans les 3 ans [PRATIQUE — guide APIX] ; commissaire aux apports obligatoire pour tout apport en nature (guide APIX)",
+      "cac": "toujours obligatoire [PRATIQUE — guide APIX ; mission définie art. 710-713 AUSCGIE, TEXTE]",
+      "_meta": { "source": "AUSCGIE texte intégral (ohada-actes) + guide APIX v2026", "last_checked": "2026-12-02" }
+    },
+    {
+      "forme": "Entreprise individuelle / commerçant personne physique",
+      "capital": { "valeur": "sans objet (personne physique)", "tag": "[TEXTE]" },
+      "regimes": "réel (normal/simplifié) ou CGU — éligibilité CGU : CA sous le seuil pendant 3 exercices consécutifs (CGI art. 253 zone) [TEXTE] ; guide APIX : CGU jusqu'à 50 M FCFA de CA (services et commerce), option IS [PRATIQUE]",
+      "comptabilite": "comptabilité SYSCOHADA ; SMT possible sous les seuils AUDCIF art. 13 : 60 M (négoce) / 40 M (artisanal) / 30 M (services) [TEXTE]",
+      "_meta": { "source": "CGI texte (cgi-2025-dgid) + guide APIX v2026 (B §5)", "last_checked": "2026-12-02" }
+    }
+  ],
+  "post_creation": {
+    "echeances": [
+      {
+        "echeance": "Déclaration d'existence fiscale",
+        "delai": "20 jours de l'ouverture",
+        "article": "CGI art. 633",
+        "tag": "[TEXTE]",
+        "_meta": { "source": "CGI texte (cgi-2025-dgid) + guide APIX v2026", "last_checked": "2026-12-02" }
+      },
+      {
+        "echeance": "Déclaration patente",
+        "delai": "30 jours",
+        "article": "CGI art. 341",
+        "tag": "[TEXTE]",
+        "_meta": { "source": "CGI texte (cgi-2025-dgid) (B §5)", "last_checked": "2026-12-02" }
+      },
+      {
+        "echeance": "Immatriculations sociales : CNSS, IPRES, IPM ; déclaration d'ouverture à l'Inspection du travail",
+        "detail": "au BCE elles sont traitées par transmission (email du coordinateur aux agences voisines), pas sur place — suivi séparé nécessaire",
+        "tag": "[PRATIQUE]",
+        "_meta": { "source": "guide APIX v2026 + Doing Business 2020 (B §4.1/§4.3)", "last_checked": "2026-12-02" }
+      },
+      {
+        "echeance": "Autorisations sectorielles éventuelles (ex. CFPA)",
+        "tag": "[PRATIQUE]",
+        "_meta": { "source": "guide APIX v2026 (B §4.1)", "last_checked": "2026-12-02" }
+      },
+      {
+        "echeance": "CAC si seuils franchis ; AG dans les 6 mois de la clôture ; réserve légale 1/10 du bénéfice jusqu'à 1/5 du capital",
+        "article": "AUSCGIE art. 376 / 853-13 (CAC), art. 348 (AG), art. 346 (réserve)",
+        "tag": "[TEXTE]",
+        "_meta": { "source": "AUSCGIE texte intégral (ohada-actes)", "last_checked": "2026-12-02" }
+      },
+      {
+        "echeance": "IMF (impôt minimum forfaitaire) : 0,5 % du CA, plafond 5 000 000 FCFA ; plancher 500 000 annoncé par le guide APIX uniquement",
+        "article": "CGI art. 40 (plafond au texte ; aucun plancher chiffré au texte)",
+        "tag": "[TEXTE pour le plafond / PRATIQUE pour le plancher]",
+        "divergence": "⚠ registre #3 — plancher 500 k non confirmé au texte",
+        "_meta": { "source": "CGI art. 40 (cgi-2025-dgid) vs guide APIX v2026", "last_checked": "2026-12-02" }
+      }
+    ]
+  }
+}

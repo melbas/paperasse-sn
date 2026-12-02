@@ -1,0 +1,105 @@
+{
+  "_meta": {
+    "millesime": 2026,
+    "base_legale": "CGI Sénégal — édition annotée janvier 2025 (DGID, dgid.sn/storage/docs/CGI-2025.pdf, texte natif vérifié 2026-12-02)",
+    "derniere_loi_de_finances": {
+      "lf_2026": "loi n° 2025-19 du 22/12/2025 — CGI édition 2026 NON encore publiée : ce fichier reste sur la base CGI janv. 2025",
+      "lfr_2026": "décret présidentiel n° 2026-2416 du 19/11/2026 — REJETÉE PAR L'ASSEMBLÉE puis imposée par décret : GARDE-FOU BLOQUANT, voir lfr_2026_garde_fou"
+    },
+    "lfr_2026_garde_fou": {
+      "statut": "BLOQUANT",
+      "message": "Paramètres LFR 2026 : texte non consolidé, validité contestée — aucun calcul autorisé tant que le texte n'est pas consolidé et publié au JO.",
+      "parametres_non_calculables": ["minima/maxima IMF LFR 2026", "contribution solidarité opérateurs mobile money", "timbre 1% nouveau périmètre", "droits d'enregistrement fonciers LFR 2026", "IS -50% logements sociaux", "marquage fiscal"]
+    },
+    "devise": "FCFA",
+    "regle_arrondi": "revenu net imposable arrondi au millier inférieur (CGI art. 173)",
+    "tags_obligatoires": ["TEXTE", "PRATIQUE", "NON VERIFIE"]
+  },
+  "irpp": {
+    "reference": {"article": "CGI art. 173", "loi": "loi 2022-19 du 27/05/2022", "tag": "TEXTE", "derniere_verif": "2026-12-02", "source": "CGI-2025.pdf l. 4426-4436"},
+    "tranches_annuelles": [
+      {"min": 0, "max": 630000, "taux": 0.00},
+      {"min": 630000, "max": 1500000, "taux": 0.20},
+      {"min": 1500000, "max": 4000000, "taux": 0.30},
+      {"min": 4000000, "max": 8000000, "taux": 0.35},
+      {"min": 8000000, "max": 13500000, "taux": 0.37},
+      {"min": 13500000, "max": 50000000, "taux": 0.40},
+      {"min": 50000000, "max": null, "taux": 0.43}
+    ],
+    "abattement_salaires": {"taux": 0.30, "plafond": 900000, "article": "CGI art. 168", "tag": "TEXTE", "note": "l'ancien abattement 180 000 F circule encore en ligne : PÉRIMÉ", "derniere_verif": "2026-12-02"}
+  },
+  "cgu": {
+    "reference": {"articles": "CGI art. 134-147", "tag": "TEXTE", "derniere_verif": "2026-12-02", "source": "CGI-2025.pdf l. 3589-3779"},
+    "seuil_ca_ttc": 50000000,
+    "taux": {"services": 0.05, "commerce": 0.02},
+    "minima_perception": {"services": 30000, "commerce": 25000, "articles": "art. 141"},
+    "acomptes": {"nombre": 2, "part": 0.3333333, "dates": ["15 mars (15 premiers jours de mars)", "15 mai (15 premiers jours de mai)"], "article": "art. 144"},
+    "declaration_annuelle": {"echeance_calendrier_dgid": "28 ou 29 février", "echeance_texte": "avant le 1er mars (art. 147, l. 3779)"},
+    "option_reel": {"echeance": "31 janvier, totale et irrévocable", "article": "art. 138"},
+    "remplace": ["IR-BIC", "impôt du minimum fiscal", "CEL", "TVA", "CFCE", "licence débits de boissons"],
+    "pas_de_franchise_tva_francaise": true
+  },
+  "is": {
+    "reference": {"articles": "CGI art. 36 (taux), 40 (IMF), 214 (acomptes)", "tag": "TEXTE", "derniere_verif": "2026-12-02"},
+    "taux": 0.30,
+    "imf": {"taux_ca": 0.005, "plafond": 5000000, "plancher": null,
+            "plancher_note": "500 000 FCFA annoncé par guide APIX uniquement — NON VÉRIFIÉ au texte (divergence ouverte n°3)",
+            "redevables": "sociétés passibles de l'IS (art. 38) — due même en déficit"},
+    "acomptes": {"part": 0.3333333, "premier": "15 premiers jours de février", "deuxieme_divergence": "31 mars (calendrier DGID) vs 30 avril (art. 214) — divergence ouverte n°2 : conseiller 31 mars (date la plus contraignante)", "solde": "15 juin", "declaration": "30 avril"},
+    "taux_reduit_general": {"existe": false, "note": "toute rumeur 25%/15% NON VÉRIFIÉE"}
+  },
+  "tva": {
+    "reference": {"articles": "CGI art. 369 (taux), 372 (précompte), 390-393 (restitution)", "tag": "TEXTE", "derniere_verif": "2026-12-02"},
+    "taux_standard": 0.18,
+    "taux_reduit": {"taux": 0.10, "perimetre": "hébergement touristique agréé (hôtels, motels, villages de vacances…)", "article": "art. 369"},
+    "franchise_en_base": {"existe": false, "note": "CGU à la place (art. 134 et s.)"},
+    "precompte": {"article": "art. 372", "mecanisme": "le payeur public liquide ET reverse toute la TVA du fournisseur", "taux": 0.18, "exclusions_capital_public": 0.20},
+    "restitution_credit": {"seuil": 500000, "periodicite": "trimestrielle", "prescription_annees": 2, "delais": "instruction 30 j + certificat de détaxe 15 j (transférable par endos, LFI 2025)", "articles": "art. 390-393"},
+    "facturation_electronique": {"obligatoire_depuis": "LFI 2025", "article_obligation": "art. 447", "sanction": "art. 667 IV : 25 % de la TVA facturée, plafond 5 000 000 par facture", "tag": "TEXTE"}
+  },
+  "cel": {
+    "reference": {"articles": "CGI art. 329-339", "tag": "TEXTE", "derniere_verif": "2026-12-02", "note": "ex-patente (supprimée 2018)"},
+    "vl": {"taux_locaux_loues": 0.15, "taux_actif_bilan": 0.20, "article": "art. 330", "echeance": "31 janvier (calendrier DGID)"},
+    "va": {"taux": 0.01, "minimum_droit_commun": 0.0015, "minimum_faibles_marges": 0.00075, "plafond_assiette_part_ca": 0.70,
+           "article": "art. 337 (substitutifs : télécoms 0,30 % CA art. 337-8 ; hydrocarbures 0,02 % art. 337-9)",
+           "arrivee_creation": "non exigible année de création (art. 338)",
+           "echeance": {"valeur": null, "tag": "NON VERIFIE", "note": "absente du calendrier DGID extrait — divergence ouverte"},
+           "faibles_marges_source": "arrêté n° 011492 du 24/05/2018 (céréales, sucre, huile, lait poudre, ciment, cartes téléphoniques, butane, stations-service, farine)"},
+    "cfpb": {"taux": 0.05, "article": "art. 294", "echeance": "31 janvier"},
+    "affectation_va": "produit au profit de l'ensemble des communes (art. 339)"
+  },
+  "cfce": {
+    "reference": {"articles": "CGI art. 263-269", "tag": "TEXTE", "derniere_verif": "2026-12-02"},
+    "taux": 0.03,
+    "assiette": "masse salariale brute totale, employeur seul (art. 263-1, 266)",
+    "mythe_recuperation": "« récupérer sa CFCE » = mythe — affectation budgétaire variable, part 2026 inconnue"
+  },
+  "sanctions": {
+    "reference": {"articles": "CGI art. 665-671", "tag": "TEXTE", "derniere_verif": "2026-12-02"},
+    "interets_retard": {"taux_fixe": 0.05, "mensuel": 0.005, "locaux": 0.10, "article": "art. 665"},
+    "penalites": {"base": 0.25, "aggravee": 0.50, "recedive": 1.00, "article": "art. 671",
+                  "base_cas": ["défaut/simple inexactitude de déclaration"],
+                  "aggravee_cas": ["défaut reversement retenus", "dissimulation de prix", "abus de droit", "mauvaise foi", "taxation d'office"],
+                  "recedive_cas": ["récidive", "activité non déclarée", "PV art. 614"]},
+    "amendes": [200000, 500000, 1000000, 5000000, "5 M : opposition à contrôle / faux NINEA (art. 667-668)"],
+    "facturation_electronique": {"penalite": 0.25, "plafond_facture": 5000000, "article": "art. 667 IV"}
+  },
+  "controle": {
+    "reference": {"articles": "CGI art. 578-589 (formes), 627-629 (reprise)", "tag": "TEXTE", "derniere_verif": "2026-12-02"},
+    "avis_et_charte": {"obligatoire": true, "article": "art. 586", "sous_peine_de": "nullité"},
+    "duree_max_mois": {"generale": 12, "ca_inferieur_1_milliard": 4, "article": "art. 589"},
+    "delai_reprise_annees": {"normal": 4, "activite_occulte": 10, "articles": "art. 627, 629"},
+    "contentieux_post_lfi_2025": {"commissions": "SUPPRIMÉES (art. 700-705 abrogés)", "recours_hierarchique": "2 mois, questions de droit, décision 3 mois sinon rejet implicite (art. 707-708)"}
+  },
+  "e_services_dgid": {
+    "reference": {"tag": "SOURCES OFFICIELLES", "derniere_verif": "2026-12-02"},
+    "plateformes": ["SENTAX (télédéclaration, CME1/CME2/CPR depuis 30/09/2026)", "SEN-ETAFI (états financiers)", "eservices2.dgid.sn (états loyers/salaires)", "DGID-digitale (quitus, EDR en ligne)", "MEP paiement en ligne 17/07/2026 (CA ≤ 100 M)", "SenTimbre (07/2026)", "Max-IT « Fay Sama Impôt » (11/2025)"]
+  },
+  "anachronismes_a_deminuer": [
+    {"mythe": "barème IR mensuel 16/21/24 %", "reponse": "PÉRIMÉ — réforme loi 2022-19, barème art. 173 à 7 tranches"},
+    {"mythe": "abattement salaires 180 000 F", "reponse": "PÉRIMÉ — art. 168 : 30 % plafonné 900 000 F/an"},
+    {"mythe": "TVA 9 % LF 2026", "reponse": "NON VÉRIFIÉ — aucun texte confirmé, blog inaccessible"},
+    {"mythe": "franchise TVA à la française", "reponse": "inexistante — CGU art. 134 et s."},
+    {"mythe": "récupérer sa CFCE", "reponse": "mythe — voir cfce.mythe_recuperation"}
+  ]
+}

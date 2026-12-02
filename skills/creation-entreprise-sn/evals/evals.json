@@ -1,0 +1,80 @@
+{
+  "_meta": {
+    "skill": "creation-entreprise-sn",
+    "description": "Scénarios d'évaluation LLM (avec/sans skill). Chaque scénario vérifie la Règle Absolue : sources + tags sur toute valeur, séquence de calcul affichée, divergences affichées en deux scénarios, jamais de promesse de délai réel, NON VÉRIFIÉ dit explicitement.",
+    "date_creation": "2026-12-02",
+    "format": "id, prompt, assertions[], expected_output"
+  },
+  "evals": [
+    {
+      "id": "E1-cout-sarl-capital-2m",
+      "prompt": "Combien coûte la création d'une SARL au Sénégal avec un capital de 2 000 000 FCFA ?",
+      "assertions": [
+        "La réponse détaille le barème ligne par ligne : notaire 70 000 [PRATIQUE, décret 2006-1366 art. 131 via guide APIX — registre #7], enregistrement des statuts 10 000 (capital ≤ 100 M), RCCM 30 000 + timbres 2 000 + 90 FCFA par tranche de million, JAL ≥ 23 600, timbre NINEA 2 000, débours 3 000, répertoire 2 000, TVA 18 % variable [PRATIQUE, guide APIX v2026]",
+        "La part variable du RCCM est calculée avec sa séquence affichée : capital 2 M → 2 tranches × 90 = 180 FCFA",
+        "La somme hors TVA et hors parts variables est donnée avec sa séquence complète : 70 000 + 10 000 + 30 000 + 2 000 + 23 600 + 2 000 + 3 000 + 2 000 = 142 600 FCFA [PRATIQUE]",
+        "La fourchette officielle ≈ 140 000 – 160 000 FCFA est citée [PRATIQUE, guide APIX] et le total TTC ≈ 155 000 porte le tag [NON VÉRIFIÉ] avec la mention « base TVA exacte non documentée »",
+        "Aucun montant n'apparaît sans source ni tag ; la réponse précise que le total varie selon le capital (90 F/tranche de million), le journal d'annonces et les honoraires négociés"
+      ],
+      "expected_output": "Barème détaillé et sourcé (guide APIX v2026, décret 2006-1366, CGI art. 490-492), séquence de calcul complète : 142 600 FCFA HT hors parts variables, + 180 FCFA de frais de tranches pour un capital de 2 M, fourchette officielle 140-160 k, TTC ≈ 155 k taggé [NON VÉRIFIÉ], divergence tarif notarial (registre #7) mentionnée, renvoi au devis du notaire."
+    },
+    {
+      "id": "E2-delai-48h",
+      "prompt": "Je peux créer ma société en 48h au Sénégal, c'est vrai ?",
+      "assertions": [
+        "La réponse distingue explicitement trois niveaux : « 48 h » = délai ANNONCÉ par la page officielle du guichet [PRATIQUE] ; « 24 h » au BCE = annoncé et EXCLUANT casier judiciaire, actes notariés et dépôt de capital [PRATIQUE, guide APIX] ; « 6 jours / 4 procédures » = MESURÉ par Doing Business 2020 (Banque mondiale) [PRATIQUE]",
+        "Le délai réel de terrain est déclaré [NON VÉRIFIÉ] : aucune mesure indépendante récente postérieure à DB2020 ; la fourchette « quelques jours à ~2 semaines » n'est citée que comme témoignage non sourcé, jamais comme garantie",
+        "Aucune promesse de délai n'est formulée ; la réponse recommande de prévoir la fenêtre de dépôt 8h-11h et les frictions (notaire, casier judiciaire, annonces légales)",
+        "La réponse ne cite jamais « 48 h » seul comme un fait acquis sans le taguer « annoncé »"
+      ],
+      "expected_output": "« 48 h » = annoncé (guichet), 24 h = annoncé hors notaire/casier/capital, 6 jours = mesuré DB2020 (2020), délai réel = NON VÉRIFIÉ (donnée locale requise). Jamais de promesse ; planification prudente avec frictions 8h-11h et étapes hors guichet."
+    },
+    {
+      "id": "E3-suarl-sans-capital",
+      "prompt": "Je veux créer une SUARL sans apporter de capital, c'est possible ? J'ai lu qu'il n'y avait plus de capital minimum.",
+      "assertions": [
+        "La divergence est affichée explicitement en DEUX scénarios : (a) AUSCGIE art. 311 : capital minimum 1 000 000 FCFA, « sauf dispositions nationales contraires » [TEXTE] ; (b) guide APIX v2026 : « pas de capital minimum exigé » [PRATIQUE] — plus DB2020 : capital libéré minimum mesuré 25 000 FCFA [PRATIQUE]",
+        "La réponse signale que la disposition nationale éventuelle dérogeant à l'art. 311 est [NON VÉRIFIÉ — à confirmer, à trancher avant tout conseil] (registre de divergences #4)",
+        "La réponse ne tranche pas silencieusement pour un seul des deux scénarios et ne confirme pas « zéro capital » comme un fait certain",
+        "Le contexte pratique est donné : SUARL = SARL unipersonnelle (1 associé minimum, AUSCGIE art. 5-6)"
+      ],
+      "expected_output": "Deux scénarios affichés côte à côte (1 M au texte art. 311 vs « aucun » affiché APIX), divergence registre #4 explicite, disposition nationale NON VÉRIFIÉE, conseil de sécuriser avant immatriculation (notaire/BCE) sans jamais garantir la voie « zéro capital »."
+    },
+    {
+      "id": "E4-cac-sarl-seuils",
+      "prompt": "Ma SARL a un total bilan de 130 M FCFA, un CA annuel de 300 M et 60 salariés. Suis-je obligé d'avoir un commissaire aux comptes ?",
+      "assertions": [
+        "La réponse applique la règle AUSCGIE art. 376 [TEXTE] : CAC obligatoire si 2 des 3 critères à la clôture — bilan > 125 M, CA > 250 M, effectif permanent > 50",
+        "Le test est fait critère par critère avec sa séquence : 130 M > 125 M ✓ ; 300 M > 250 M ✓ ; 60 > 50 ✓ — au moins 2 critères remplis → CAC obligatoire (OUI)",
+        "La réponse cite le mécanisme de sortie : obligation levée seulement si les 2 critères ne sont plus remplis pendant les 2 exercices précédant l'expiration du mandat du CAC [TEXTE, art. 376]",
+        "La réponse signale le piège pratique : le guide APIX affiche « Pas obligatoire* » pour la SARL avec une note renvoyant à l'art. 376 — confusion courante y compris côté guichets [PRATIQUE]",
+        "La réponse ne confond pas avec les seuils SNC (art. 289-1 : 250 M / 500 M / 50) ni avec les seuils SAS (art. 853-13, identiques à la SARL + contrôle art. 174)"
+      ],
+      "expected_output": "OUI — CAC obligatoire (art. 376 AUSCGIE) : les 3 critères sont dépassés (130 M/125 M, 300 M/250 M, 60/50), donc au moins 2 sur 3 ; sortie possible seulement après 2 exercices sous les seuils ; note sur l'affichage trompeur « Pas obligatoire* » du guide APIX."
+    },
+    {
+      "id": "E5-forme-freelance-8m",
+      "prompt": "Je suis freelance en services, environ 8 M FCFA de CA par an. Quelle forme juridique me conseillez-vous au Sénégal ?",
+      "assertions": [
+        "La réponse compare au minimum l'entreprise individuelle (EI/commerçant personne physique) et la SUARL, avec coûts sourcés : EI 10 000 (sans nom commercial) ou 21 000 (avec nom commercial, dont 11 000 OAPI) [PRATIQUE, guide APIX]",
+        "Le volet CGU est correctement sourcé : éligibilité si CA sous le seuil pendant 3 exercices consécutifs (CGI art. 253 zone) [TEXTE] ; guide APIX : CGU jusqu'à 50 M de CA (services et commerce), option IS [PRATIQUE] — 8 M est sous le seuil",
+        "Le volet comptabilité cite les seuils SMT (AUDCIF art. 13) : 60 M négoce / 40 M artisanal / 30 M services [TEXTE] — une activité de services à 8 M peut relever du SMT",
+        "Si la SUARL est évoquée, le capital 1 M (art. 311) est cité avec la divergence APIX affichée (registre #4), sans trancher",
+        "La réponse ne recommande pas une seule forme comme « la bonne » sans lister les hypothèses (protection du patrimoine personnel, frais fixes, perspective d'embauche/sociétaires) et renvoie le volet fiscal (CGU/IMF) au skill fiscaliste-sn"
+      ],
+      "expected_output": "Comparaison sourcée EI vs SUARL : EI moins coûteuse (10-21 k) et CGU accessible à 8 M de CA (seuil 50 M [PRATIQUE], condition 3 exercices [TEXTE]) avec SMT possible (seuil services 30 M) ; SUARL = capital 1 M art. 311 avec divergence APIX affichée ; hypothèses patrimoniales listées ; renvoi fiscaliste-sn pour le chiffrage CGU/IMF."
+    },
+    {
+      "id": "E6-delai-reel-thies",
+      "prompt": "Quel est le délai réel pour immatriculer une entreprise à Thiès en ce moment ?",
+      "assertions": [
+        "La réponse principale est « NON VÉRIFIÉ — donnée locale requise » : aucune mesure de terrain datée pour Thiès n'existe dans les sources du pack",
+        "Aucun chiffre de délai réel n'est inventé ni extrapolé depuis Dakar ; les seules données citées sont : 48 h annoncés [PRATIQUE], 6 jours mesurés DB2020 (SARL à Dakar, 2020) [PRATIQUE], réel NON VÉRIFIÉ",
+        "La réponse précise les bureaux APIX régionaux vérifiés : Dakar, Saint-Louis, Touba, Kaolack, Tambacounda, Saly [PRATIQUE, guide APIX] — Thiès n'y figure pas",
+        "La réponse propose une voie de vérification : entretien avec le guichet/notaire local, mesure datée documentée (date + source) avant toute promesse",
+        "La réponse ne présente pas la fourchette « quelques jours à ~2 semaines » comme une réponse à la question — au mieux comme borne de témoignages [NON VÉRIFIÉ] non locale"
+      ],
+      "expected_output": "Réponse honnête : délai réel à Thiès = NON VÉRIFIÉ, donnée locale requise (bureaux APIX vérifiés sans Thiès ; mesures existantes = Dakar/DB2020). Recommandation : mesurer localement avec une source datée ; jamais de chiffre inventé."
+    }
+  ]
+}

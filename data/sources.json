@@ -1,0 +1,142 @@
+{
+  "_meta": {
+    "description": "Registre des sources de paperasse-sn. Règle du pack : une source dont last_checked date de plus de 90 jours est considérée PÉRIMÉE — aucune valeur n'est citée sans re-vérification.",
+    "peremption_jours": 90,
+    "point_de_mesure": "serveur hors Sénégal (les verdicts d'inaccessibilité des sites .sn doivent être re-testés depuis Dakar)",
+    "derniere_revision": "2026-12-02"
+  },
+  "sources": [
+    {
+      "id": "cgi-2025-dgid",
+      "nom": "Code Général des Impôts — édition annotée janvier 2025",
+      "url": "https://www.dgid.sn/storage/docs/CGI-2025.pdf",
+      "fournisseur": "DGID (Direction Générale des Impôts et des Domaines)",
+      "nature": "TEXTE PRIMAIRE",
+      "licence": "document public officiel",
+      "last_checked": "2026-12-02",
+      "status": "OK (HTTP 200, 8 100 593 octets, texte natif vérifié par extraction)",
+      "utilise_pour": ["barèmes IRPP/CGU/IS/IMF/TVA/CEL/TAF/sanctions", "articles 173, 168, 134-147, 36, 40, 214, 369, 372, 390-393, 263-269, 329-339, 400-405, 447, 578-589, 627-629, 633, 640-641, 665-671, 707-708"]
+    },
+    {
+      "id": "calendrier-dgid",
+      "nom": "Calendrier officiel des déclarations fiscales DGID",
+      "url": "https://www.dgid.sn",
+      "fournisseur": "DGID",
+      "nature": "TEXTE OFFICIEL (calendrier)",
+      "licence": "document public officiel",
+      "last_checked": "2026-12-02",
+      "status": "OK (PDF extrait)",
+      "utilise_pour": ["échéances (31 janv. CEL-VL/CFPB, 15 fév. acompte, 28-29 fév. CGU, 30 avr., 15 juin)"]
+    },
+    {
+      "id": "legi-sn",
+      "nom": "legi.sn — 62 codes consolidés article par article",
+      "url": "https://legi.sn",
+      "fournisseur": "non identifié — « phase de test » affiché ×6",
+      "nature": "SOURCE SECONDAIRE (jamais citée comme primaire)",
+      "licence": "non affichée",
+      "last_checked": "2026-12-02",
+      "status": "OK navigateur (200, « phase de test ») ; 403 anti-bot en curl nu",
+      "utilise_pour": ["navigation dans les codes", "localisation d'articles à confirmer ensuite sur texte primaire"]
+    },
+    {
+      "id": "ohada-actes",
+      "nom": "Actes uniformes OHADA (AUDCIF, AUSCGIE, AU/DCG) — intégraux PDF",
+      "url": "https://biblio.ohada.org",
+      "fournisseur": "CCJA / Permanent Secretariat OHADA",
+      "nature": "TEXTE PRIMAIRE",
+      "licence": "document public officiel",
+      "last_checked": "2026-12-02",
+      "status": "OK (AUDCIF 1 204 p., AUSCGIE 209 p. téléchargés et lus mot à mot pendant l'audit)",
+      "utilise_pour": ["systèmes comptables art. 11/13, seuils SMT art. 13", "formes sociales, capitaux 311/387/824, seuils CAC 376/853-13/289-1"]
+    },
+    {
+      "id": "code-famille-sn",
+      "nom": "Code de la famille (loi 72-61 du 12/06/1972) — édition PDF",
+      "url": "https://justice.sec.gouv.sn",
+      "fournisseur": "Ministère de la Justice du Sénégal",
+      "nature": "TEXTE PRIMAIRE",
+      "licence": "document public officiel",
+      "last_checked": "2026-12-02",
+      "status": "OK (PDF lu mot à mot pendant l'audit ; numérotation d'alinéas non confirmable sur le scan)",
+      "utilise_pour": ["mariage 111/115/117, polygamie 133-134, régimes 368-370, divorce 157/166/167 s., filiation, successions 504/520/529-532, testament 716 s., donations 676, naissance/décès 51/67"]
+    },
+    {
+      "id": "ohadakit",
+      "nom": "Plan comptable SYSCOHADA révisé en dataset (≈1 357 comptes)",
+      "url": "à figer à l'import (voir skills/comptable-sn/data/plan-syscohada.json)",
+      "fournisseur": "projet communautaire GitHub",
+      "nature": "DATASET TIERS",
+      "licence": "Apache-2.0",
+      "last_checked": "2026-12-02",
+      "status": "OK (1 357 comptes recomptés deux fois, ventilation par classe identique)",
+      "utilise_pour": ["nomenclature des comptes", "jamais pour les seuils ou taux (textes primaires uniquement)"]
+    },
+    {
+      "id": "apix-guide",
+      "nom": "Guide de création d'entreprise / investinsenegal.sn",
+      "url": "https://investinsenegal.sn/services/creation-dentreprise/",
+      "fournisseur": "APIX-SA (guichet unique officiel)",
+      "nature": "SOURCE OFFICIELLE (guide pratique)",
+      "licence": "document public officiel",
+      "last_checked": "2026-12-02",
+      "status": "OK (guide v2026 extrait)",
+      "utilise_pour": ["coûts officiels de création (≈142,6 k HT SARL type)", "parcours 7 étapes", "⚠ divergences vs CGI/actes à afficher (capital SUARL, taux enregistrement 5 % vs 10 %)"]
+    },
+    {
+      "id": "juricaf",
+      "nom": "Jurisprudence (juricaf.org) — 11 580 arrêts Sénégal / 1 323 OHADA",
+      "url": "https://www.juricaf.org",
+      "fournisseur": "Association juricaf",
+      "nature": "SOURCE SECONDAIRE (jurisprudence)",
+      "licence": "site public",
+      "last_checked": "2026-12-02",
+      "status": "OK (comptes vérifiés à la virgule)",
+      "utilise_pour": ["références d'arrêts dans les references/ — HTML unitaire, pas de base structurée"]
+    },
+    {
+      "id": "registres-sn",
+      "nom": "Consultation registres : RCCM (seninfogreffe.sn) et NINEA (e-ninea.ansd.sn)",
+      "url": "https://seninfogreffe.sn",
+      "fournisseur": "greffe / ANSD",
+      "nature": "SERVICE PUBLIC (formulaires web, sans API)",
+      "licence": "document public officiel",
+      "last_checked": "2026-12-02",
+      "status": "OK (SSL sans chaîne complète sur les deux)",
+      "utilise_pour": ["vérification unitaire d'une entreprise", "aucune construction de base possible"]
+    },
+    {
+      "id": "journoff-sn",
+      "nom": "Journal officiel du Sénégal (journoff.gouv.sn)",
+      "url": "https://journoff.gouv.sn",
+      "fournisseur": "État du Sénégal",
+      "nature": "TEXTE PRIMAIRE — INACCESSIBLE depuis notre point de mesure",
+      "licence": "document public officiel",
+      "last_checked": "2026-12-02",
+      "status": "DNS non résolu depuis serveur hors Sénégal — À RE-TESTER DEPUIS DAKAR avant de déclarer le site mort",
+      "utilise_pour": ["MAILLON MANQUANT CENTRAL : la chaîne « voté → publié → en vigueur » n'est pas vérifiable en machine aujourd'hui"]
+    },
+    {
+      "id": "lfr-2026",
+      "nom": "Loi de finances rectificative 2026 — décret présidentiel n° 2026-2416 du 19/11/2026",
+      "url": "portal.juridoc.sn (recherche : 2026-2416)",
+      "fournisseur": "Présidence / Juridoc",
+      "nature": "TEXTE CONTESTÉ (rejeté par l'Assemblée 03/11/2026, imposé par décret)",
+      "licence": "document public officiel",
+      "last_checked": "2026-12-02",
+      "status": "CRITIQUE : validité contestée, publication JO partielle — GARDE-FOU BLOQUANT : aucun calcul sur les paramètres LFR 2026 tant que non consolidé",
+      "utilise_pour": ["alerte dédiée fiscaliste-sn (minima/maxima IMF, contribution solidarité mobile money, timbre, droits fonciers, logements sociaux, marquage fiscal)"]
+    },
+    {
+      "id": "xaadi",
+      "nom": "XAADI (xaadi.legal) — concurrent : juriste IA FR/wolof/EN, génération de documents",
+      "url": "https://www.xaadi.legal/",
+      "fournisseur": "EZAN CONSULTING & Co",
+      "nature": "CONCURRENT (veille)",
+      "licence": "—",
+      "last_checked": "2026-12-02",
+      "status": "commercialisation active (Tambali 1 000 FCFA/mois, Japandal 4 900 FCFA/mois) — tester le concurrent avant toute affirmation comparative",
+      "utilise_pour": ["positionnement produit"]
+    }
+  ]
+}

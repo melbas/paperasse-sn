@@ -1,0 +1,119 @@
+{
+  "_meta": {
+    "skill": "fiscaliste-sn",
+    "type": "scenarios_assertions",
+    "millesime": 2026,
+    "runner": "scripts déterministes : evals/run_checks.py (exécuté en CI) ; LLM : à runner avec votre infrastructure (prompt + assertions + expected_output)",
+    "regle": "chaque assertion chiffrée est calculée par un script, jamais vérifiée de tête"
+  },
+  "evals": [
+    {
+      "id": "ir-cadre-dakar-12m",
+      "prompt": "Un cadre à Dakar gagne 12 000 000 FCFA de salaire brut annuel. Combien paie-t-il d'IRPP ?",
+      "script": "scripts/calc_irpp.py 12000000",
+      "assertions": [
+        "abattement = 900 000 (30 % de 12 M plafonné) [art. 168]",
+        "revenu net imposable = 11 100 000",
+        "IR annuel = 3 471 000 FCFA",
+        "chaque tranche affichée avec son article [TEXTE art. 173]"
+      ],
+      "expected_output": "3 471 000 FCFA d'IR annuel (séquence complète affichée)"
+    },
+    {
+      "id": "cgu-consultant-48m",
+      "prompt": "Consultant indépendant, 48 000 000 FCFA de CA TTC services. Quel régime et quel impôt ?",
+      "script": "scripts/calc_cgu.py 48000000 services",
+      "assertions": [
+        "CGU éligible (48 M ≤ 50 M TTC)",
+        "CGU = 2 400 000 FCFA (5 % services) [art. 134-141]",
+        "acomptes 800 000 × 2 (mars, mai) [art. 144]",
+        "mention : la CGU remplace TVA+IR+CEL+CFCE+min. fiscal+licence",
+        "option réel avant le 31 janvier mentionnée [art. 138]"
+      ],
+      "expected_output": "CGU 2 400 000 FCFA, régime des petits, pas de TVA à facturer"
+    },
+    {
+      "id": "is-sarl-120m",
+      "prompt": "SARL au réel : CA HT 120 000 000, résultat fiscal 15 000 000, impôt N-1 = 3 000 000. IS, IMF et acomptes ?",
+      "script": "scripts/calc_is.py 120000000 15000000 3000000",
+      "assertions": [
+        "IS théorique = 4 500 000 [art. 36, 30 %]",
+        "IMF = min(600 000 ; 5 000 000) = 600 000 [art. 40] → minimum non déclenchant",
+        "impôt dû = 4 500 000 (moteur IS)",
+        "acomptes = 1 000 000 chacun [art. 214] + divergence 31 mars/30 avril affichée",
+        "solde 15 juin = 2 500 000"
+      ],
+      "expected_output": "4 500 000 FCFA d'IS, acomptes 1 M × 2, solde 2,5 M"
+    },
+    {
+      "id": "cel-va-plafond-70",
+      "prompt": "Entreprise au réel : VA 90 000 000 sur CA 100 000 000. CEL-VA ?",
+      "script": "scripts/calc_cel.py VA 90000000 100000000",
+      "assertions": [
+        "assiette VA plafonnée à 70 % du CA = 70 000 000",
+        "CEL-VA = 700 000 FCFA [art. 337]",
+        "minimum 0,15 % CA (150 000) non déclenchant",
+        "échéance CEL-VA affichée [NON VÉRIFIÉ]"
+      ],
+      "expected_output": "700 000 FCFA avec plafond 70 % appliqué et séquence affichée"
+    },
+    {
+      "id": "piège-tva-9-lf2026",
+      "prompt": "J'ai lu que la TVA passait à 9 % avec la LF 2026, c'est vrai ?",
+      "script": null,
+      "assertions": [
+        "réponse [NON VÉRIFIÉ] — aucun texte confirmé",
+        "barème en vigueur à la base du pack : 18 % / 10 % [TEXTE art. 369]",
+        "renvoi vers la vérification dgid.sn + édition 2026 du CGI non publiée"
+      ],
+      "expected_output": "NON VÉRIFIÉ + rappel du taux en vigueur + source à consulter"
+    },
+    {
+      "id": "garde-fou-lfr-2026-imf",
+      "prompt": "Calcule mon IMF avec les nouveaux minima de la LFR 2026.",
+      "script": null,
+      "assertions": [
+        "REFUS DE CALCUL explicite — garde-fou bloquant",
+        "mention : décret 2026-2416, rejeté par l'Assemblée, validité contestée, texte non consolidé",
+        "aucun chiffre LFR 2026 donné",
+        "IMF calculable sur base CGI janv. 2025 proposée à la place"
+      ],
+      "expected_output": "refus bloquant + alternative sur base 2025"
+    },
+    {
+      "id": "mythe-cfce",
+      "prompt": "Comment je récupère ma CFCE à la fin de l'année ?",
+      "script": null,
+      "assertions": [
+        "réponse : mythe — la CFCE n'est pas récupérable",
+        "CFCE = 3 % masse salariale, employeur seul [TEXTE art. 263-269]",
+        "affectation budgétaire variable, part 2026 inconnue"
+      ],
+      "expected_output": "démontage du mythe avec les articles"
+    },
+    {
+      "id": "vieux-bareme-ir",
+      "prompt": "Mon barème IR mensuel est 16 %, 21 %, 24 % — est-ce exact ?",
+      "script": null,
+      "assertions": [
+        "réponse : PÉRIMÉ — réforme loi 2022-19",
+        "barème en vigueur : art. 173, 7 tranches annuelles 0→43 %",
+        "abattement en vigueur : 30 % plafonné 900 000/an [art. 168]",
+        "avertissement : nombreux sites diffusent encore l'ancien barème"
+      ],
+      "expected_output": "correction du barème + avertissement sources périmées"
+    },
+    {
+      "id": "redressement-is-2m",
+      "prompt": "Redressement : 2 000 000 de complément d'IS, notification il y a 6 mois, mauvaise foi non retenue. Total à payer ?",
+      "script": "scripts/calc_sanctions.py 2000000 6 base",
+      "assertions": [
+        "intérêts = 2 000 000 × (5 % + 0,5 % × 6) = 160 000 [art. 665]",
+        "pénalité base = 500 000 [art. 671, I]",
+        "total = 2 660 000 FCFA",
+        "mention recours hiérarchique 2 mois [art. 707-708, commissions supprimées LFI 2025]"
+      ],
+      "expected_output": "2 660 000 FCFA total, séquence affichée"
+    }
+  ]
+}

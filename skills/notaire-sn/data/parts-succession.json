@@ -1,0 +1,34 @@
+{
+  "_meta": {
+    "base_legale": "Code de la famille sénégalais, loi n° 72-61 du 12 juin 1972 (PDF justice.sec.gouv.sn, lu mot à mot pendant l'audit du 02/12/2026)",
+    "regle_or": "les parts affichées sont celles du CODE [TEXTE] ; des partages coutumiers/religieux coexistent [PRATIQUE] — toujours mentionner les deux",
+    "numeros_alineas": "non confirmables sur le scan (pixel) — n'afficher que le numéro d'article"
+  },
+  "veuve": {
+    "avec_enfants": {"part_max": 0.25, "article": "art. 530", "tag": "TEXTE"},
+    "avec_parents_ou_collateraux": {"part": 0.5, "article": "art. 531", "tag": "TEXTE"},
+    "seule_heuritiere": {"part": 1.0, "article": "art. 532", "tag": "TEXTE"},
+    "plusieurs_veuves": {"regle": "parts égales par tête entre elles sur la part globale", "article": "art. 529", "tag": "TEXTE"}
+  },
+  "enfants": {
+    "regle": "parts égales par tête, tous mariages confondus (polygame ou non) — AUCUNE double part garçon/fille dans le code",
+    "article": "art. 520",
+    "tag": "TEXTE",
+    "note_pratique": "les partages coutumiers/religieux coexistent en pratique [PRATIQUE]"
+  },
+  "parents_collateraux": {
+    "fente": "parents / frères-sœurs — répartition du reste quand pas d'enfants",
+    "articles": "art. 523 et s.",
+    "tag": "TEXTE",
+    "detail_fine": "à trancher article par article pour chaque cas (voir texte)"
+  },
+  "reserve_hereditaire": {"part": 0.6666667, "article": "art. 504", "tag": "TEXTE"},
+  "testament": {"formes": ["olographe", "acte public", "mystique"], "article": "art. 716 (détails art. 717 et s.)", "tag": "TEXTE"},
+  "donation_immeuble": {"notaire_obligatoire": true, "article": "art. 676", "tag": "TEXTE"},
+  "mutation_par_deces": {
+    "pratique": {"droit": "1 % + droit fixe 6 500 FCFA", "delai": "1 à 8 mois (sourcé par un seul guide web — à croiser avec 2-3 sources notariales)", "tag": "PRATIQUE"},
+    "divergence": "CGI 2013 art. 472 : 3 % ligne directe / 10 % autres — NON TRANCHÉ (divergence ouverte)",
+    "pieces": ["acte de décès", "actes d'état civil des héritiers", "certificat de propriété / livret foncier", "jugement d'héridité", "attestation de dernier domicile"],
+    "note": "jugement d'héridité obligatoire avant toute vente par les héritiers"
+  }
+}
